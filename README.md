@@ -1,29 +1,29 @@
 # What are this?
 
-This is Yaafr, Yet Another AVR Fusebit Rescuer. It is large because of all the ZIF-sockets and does not even feature any mounting holes. It also has two IDC headers for expanding to programming clips or other adapters to rescue non-dip AVR microcontrollers.
+This is Yaafr, Yet Another AVR Fusebit Rescuer. It restores wrongly fused or locked AVR microcontrollers that support high voltage parallel programming (HVPP) or high voltage serial programming (HVSP).
+
+It is large because of all the ZIF sockets and does not even have any mounting holes. It also has two IDC headers to connect programming clips or other adapters, so you can rescue non-DIP AVR microcontrollers.
 
 ![](Kicad/Yet%20Another%20AVR%20Fusebit%20Rescuer.jpg)
 
-It is be able to restore wrongly fused or locked AVR microcontrollers that support high voltage parallel (HVPP) programming or high voltage serial programming (HVSP).
-
-This circuit has been inspired by these projects:
+These projects inspired this circuit:
 
 [RescueAVR](https://github.com/felias-fogg/RescueAVR) by Bernhard.\
 [AVR Fuse Rescue Shield for Arduino Uno](https://github.com/4x1md/avr_frs_shield) by Dmitry Melnichansky.\
 [Arduino-based AVR High Voltage Programmer](https://mightyohm.com/blog/2008/09/arduino-based-avr-high-voltage-programmer/) by Jeff Keyzer.\
 [Atmega Fusebit Doctor](https://web.archive.org/web/20180225102717/http://mdiy.pl/atmega-fusebit-doctor-hvpp/?lang=en) by Paweł Kisielewski.
 
-Firmware update 2.11 from the Atmega Fusebit Doctor for the atmega328p has been tested and is working. The [original site](https://files.elektroda.pl/437268,atmega-hvpp-fusebit-doctor_update11.html) does not exist anymore, but [SukkoPera](https://github.com/SukkoPera) has been so kind to archive the remains: https://github.com/SukkoPera/avr-fusebit-doctor/
+Firmware update 2.11 from the Atmega Fusebit Doctor for the ATmega328P is tested and works. The [original site](https://files.elektroda.pl/437268,atmega-hvpp-fusebit-doctor_update11.html) does not exist anymore, but [SukkoPera](https://github.com/SukkoPera) was so kind to archive the remains: https://github.com/SukkoPera/avr-fusebit-doctor/
 
-Firmware from RescueAVR in FBD_MODE works also, but may not contain support for all the chips (such as the AT90S1200).
+Firmware from RescueAVR in FBD_MODE also works, but may not support all the chips (such as the AT90S1200).
 
 # Status
 
-This project is working for me, I can rescue all my locked AVRs. See below for what I have tested and validated to be working.
+This project works for me: I can rescue all my locked AVRs. The checklists below show what I tested and what works.
 
-While the schematic was carefully made, the PCB has not been fully tested yet.
+I made the schematic carefully, but the PCB is not fully tested.
 
-I added the possibility to switch on and off AGND and AVCC because in many datasheets in one instance they must be connected and in the next they must not, however leaving the switches always on connected when it does not need to be then the rescues seem to work just fine.
+You can switch AGND and AVCC on and off, because many datasheets say in one place that they must be connected and in the next that they must not. However, rescues seem to work just fine when you always leave the switches on, even when the connection is not needed.
 
 # Checklists
 
@@ -142,11 +142,11 @@ Adapter for TQFP32: https://github.com/atoomnetmarc/Fusebit-Doctor-TQFP32-adapte
 
 ## PCB V1.1
 
-- No known erratum, however this pcb version has not been made yet.
+- No known errata, but this PCB version has not been made.
 
 ## PCB V1.0
 
-- 10.16mm wide 28-pin ZIF socket X3 seems to be unobtanium. Changed for 7.62mm wide 'narrow' 28-pin zif socket in V1.1 pcb.
+- The 10.16mm wide 28-pin ZIF socket X3 seems to be unobtanium. PCB V1.1 has a 7.62mm wide 'narrow' 28-pin ZIF socket instead.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
