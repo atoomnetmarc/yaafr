@@ -168,7 +168,7 @@ Do these tests in this order, and stop when one fails. The steps go from no risk
 
 # Limitations
 
-- The firmware supports 116 devices. The command `device` lists them. The devices that are not in the [checklists](README.md#checklists) are tested only in the simulator. The closed firmware supports 145 devices.
+- The firmware supports 117 devices. The command `device` lists them. The devices that are not in the [checklists](README.md#checklists) are tested only in the simulator. The closed firmware supports 145 devices.
 
 # Sources
 

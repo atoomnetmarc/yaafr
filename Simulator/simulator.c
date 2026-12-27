@@ -73,6 +73,7 @@
  * - 8495H: Atmel ATtiny441/841 datasheet, revision 8495H (05/2014).
  * - 42176F: Atmel ATmega48PB/88PB/168PB datasheet, revision 42176F (02/2016).
  * - 42397C: Atmel ATmega328PB datasheet, revision 42397C (10/2015).
+ * - 42546C: Atmel ATmega324PB datasheet, revision 42546C (10/2016).
  * - DS40002071A: Microchip ATmega164P/324P/644P datasheet, revision A (10/2018).
  *
  */
@@ -203,6 +204,7 @@ static const Device_t Devices[] = {
     {"ATmega88PB", HVPP, {0x1E, 0x93, 0x16}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 8, 32, 0, 512, 4},           // 42176F
     {"ATmega168PB", HVPP, {0x1E, 0x94, 0x15}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 16, 64, 0, 512, 4},         // 42176F
     {"ATmega328PB", HVPP, {0x1E, 0x95, 0x16}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},        // 42397C
+    {"ATmega324PB", HVPP, {0x1E, 0x95, 0x17}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},        // 42546C
     {"ATtiny828", HVPP, {0x1E, 0x93, 0x14}, {0xF3, 0xFF, 0xF7}, 0x03, 0, 0, ENTER_FAST, 8, 32, 0, 256, 4},            // 8371A
     {"ATtiny1634", HVPP_20_PINS, {0x1E, 0x94, 0x12}, {0xDF, 0xFF, 0x1F}, 0x03, 0, 0, ENTER_FAST, 16, 16, 0, 256, 4},  // 8303H
     {"ATtiny43U", HVPP_20_PINS, {0x1E, 0x92, 0x0C}, {0xFF, 0xFF, 0x01}, 0x03, 0, 0, ENTER_CLOCKS, 4, 32, 0, 64, 4},   // 8048C
