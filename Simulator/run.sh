@@ -94,14 +94,66 @@ memories() {
     check "00030: FF FF FF FF FF FF FF FF FF FF FF FF 01 02 03 04" own "$1" "input=hex eeprom|$EEPROM_FILE|read eeprom 30|"
 }
 
-# Usage: rescue device fuses [fuses-of-the-closed-firmware]
-rescue() {
+# Usage: rescue_own device fuses
+rescue_own() {
     check "$FIXED $1, fuses $2, lock bits FF" own "$1" locked
     check "$FIXED $1, fuses $2, lock bits FF" own "$1" locked reset-disabled
+}
+
+# Usage: rescue device fuses [fuses-of-the-closed-firmware]
+rescue() {
+    rescue_own "$1" "$2"
     check "$FIXED $1, fuses ${3:-$2}, lock bits FF" closed "$1" locked
 }
 
 rescue ATmega8535 "E1 D9"
+rescue ATmega165P "62 99 FF"
+rescue ATmega645P "62 99 FF"
+rescue ATmega6450P "62 99 FF"
+rescue ATmega169P "62 99 FF"
+rescue ATmega649P "62 99 FF"
+rescue ATmega6490P "62 99 FF"
+rescue ATmega325 "62 99 FF"
+rescue ATmega3250 "62 99 FF"
+rescue ATmega645 "62 99 FF"
+rescue ATmega6450 "62 99 FF"
+rescue ATmega325P "62 99 FF"
+rescue ATmega3250P "62 99 FF"
+rescue ATmega329 "62 99 FF"
+rescue ATmega3290 "62 99 FF"
+rescue ATmega649 "62 99 FF"
+rescue ATmega6490 "62 99 FF"
+rescue ATmega329P "62 99 FF"
+rescue ATmega3290P "62 99 FF"
+rescue ATmega64 "E1 99 FD"
+rescue ATmega128 "E1 99 FD"
+rescue ATmega640 "62 99 FF"
+rescue ATmega1280 "62 99 FF"
+rescue ATmega1281 "62 99 FF"
+rescue ATmega2560 "62 99 FF"
+rescue ATmega2561 "62 99 FF"
+rescue AT90CAN32 "62 99 FF"
+rescue AT90CAN64 "62 99 FF"
+rescue AT90CAN128 "62 99 FF"
+rescue AT90PWM2 "62 DF F9"
+rescue AT90PWM2B "62 DF F9"
+rescue AT90PWM216 "62 DF F9"
+rescue AT90PWM81 "62 D9 FD"
+rescue ATmega16M1 "62 D9 FF"
+rescue ATmega32M1 "62 D9 FF"
+rescue ATmega64M1 "62 D9 FF"
+rescue ATmega32C1 "62 D9 FF"
+rescue ATmega64C1 "62 D9 FF"
+rescue AT90USB1286 "5E 99 F3"
+rescue AT90USB646 "5E 9B F3"
+rescue ATmega32U6 "5E 99 F3"
+rescue AT90USB162 "5E D9 F4"
+rescue ATmega8U2 "5E D9 F4"
+rescue ATmega16U2 "5E D9 F4"
+rescue ATmega32U2 "5E D9 F4"
+rescue ATtiny43U "62 DF FF"
+rescue ATtiny87 "62 DF FF"
+rescue ATtiny167 "62 DF FF"
 rescue ATmega163 "D2 FF"
 # 1457G, pages 187 and 188, "Fuse Bits": CKSEL3..0 is 0010 and BOOTSZ1..0 is 11. The closed firmware writes other values.
 rescue ATmega323 "F2 9F" "F1 99"
@@ -150,14 +202,30 @@ rescue ATtiny84 "62 DF FF"
 rescue AT90S2323 "DE"
 rescue AT90S2343 "DE"
 # The closed firmware unlocks this device, but does not report success.
-check "$FIXED ATtiny22, fuses DE, lock bits FF" own ATtiny22 locked
-check "$FIXED ATtiny22, fuses DE, lock bits FF" own ATtiny22 locked reset-disabled
+rescue_own ATtiny22 "DE"
 rescue ATtiny12 "52"
 rescue ATtiny15 "5C"
 rescue ATtiny13 "6A FF"
 rescue ATtiny25 "62 DF FF"
 rescue ATtiny45 "62 DF FF"
 rescue ATtiny85 "62 DF FF"
+
+# The closed firmware does not know these devices, cannot erase them, or writes other fuse bits.
+rescue_own ATmega165A "62 99 FF"
+rescue_own ATmega169A "62 99 FF"
+rescue_own AT90PWM161 "62 D9 FD"
+rescue_own AT90USB82 "5E D9 F4"
+rescue_own ATmega16U4 "52 99 FB"
+rescue_own ATmega32U4 "52 99 FB"
+rescue_own ATmega48PB "62 DF FF"
+rescue_own ATmega88PB "62 DF F9"
+rescue_own ATmega168PB "62 DF F9"
+rescue_own ATmega328PB "62 D9 F7"
+rescue_own ATtiny828 "6E DF FF"
+rescue_own ATtiny1634 "62 DF FF"
+rescue_own ATtiny441 "62 DF FF"
+rescue_own ATtiny841 "62 DF FF"
+rescue_own ATmega103 "DF"
 
 # The devices in the list of the firmware.
 for device in $(sed -nE 's/^    \{"(\w+)", HV.*/\1/p' simulator.c); do
@@ -201,7 +269,7 @@ check "debugWIRE uses the RESET pin" own ATmega48 "input=detect|"
 check "ISP is off (SPIEN)" own ATmega48 "input=fuses 62 ff ff|"
 check "The device is locked. Only" own ATmega48 locked "input=detect|"
 check "ISP needs a clock signal on XTAL1" own ATmega48 "input=detect|"
-check "The clock is 128 kHz" own ATmega48 "input=fuses 63 df ff|"
+check "The clock is very slow" own ATmega48 "input=fuses 63 df ff|"
 check "ISP needs a 32 kHz crystal" own ATmega48 "input=fuses 64 df ff|"
 check "ISP needs a crystal or" own ATmega48 "input=fuses 6f df ff|"
 check "ISP needs a resistor" own ATmega8 "input=fuses e5 d9|"
@@ -233,6 +301,8 @@ check "Usage: hex" own ATmega48 "input=hex|"
 check "10010: 11 22 FF" own ATmega1284P "input=hex flash|$(record 4 0 0 1)$(record 0 0x10 0x11 0x22)$END_OF_FILE|read flash 10010|"
 check "10010: 11 22 FF" own ATmega1284P "input=hex flash|$(record 2 0 0x10 0)$(record 0 0x10 0x11 0x22)$END_OF_FILE|read flash 10010|"
 check "1FC00: 11 22 FF" own ATmega1284P "input=hex flash|$(record 4 0 0 1)$(record 0 0xFC00 0x11 0x22)$END_OF_FILE|read flash 1FC00|"
+check "3FC00: 11 22 FF" own ATmega2560 "input=hex flash|$(record 4 0 0 3)$(record 0 0xFC00 0x11 0x22)$END_OF_FILE|read flash 3FC00|"
+check "1FC00: FF FF FF" own ATmega2560 "input=hex flash|$(record 4 0 0 3)$(record 0 0xFC00 0x11 0x22)$END_OF_FILE|read flash 1FC00|"
 check "08000: 11 22 FF" own ATmega1284P "input=hex flash|$(record 0 0x8000 0x11 0x22)$END_OF_FILE|read flash 8000|"
 check "Write: FAILED. The file has a wrong record, or does not fit." own ATmega48 "input=hex flash|:0100000001FF~$END_OF_FILE|"
 check "Write: FAILED. The file has a wrong record, or does not fit." own ATmega48 "input=hex flash|$(record 0 0x1000 1)$END_OF_FILE|"

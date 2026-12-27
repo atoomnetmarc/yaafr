@@ -205,7 +205,7 @@ static void PrintDiagnosis(const AvrIspProgrammerHvDevice_t *device, const uint8
     // The SCK period is more than 4 clock cycles (8271G, page 299, 28.8 "Serial Downloading"). CKDIV8 can divide the clock by 8.
     switch (AvrIspProgrammerHvGetClock(device, fuses)) {
         case AVR_ISP_PROGRAMMER_HV_CLOCK_SLOW:
-            PRINT("- The clock is 128 kHz. ISP must be slower than 4 kHz.\r\n");
+            PRINT("- The clock is very slow: 32 - 512 kHz. ISP must be slower than 1 kHz.\r\n");
             break;
         case AVR_ISP_PROGRAMMER_HV_CLOCK_WATCH:
             PRINT("- ISP needs a 32 kHz crystal, and must be slower than 1 kHz.\r\n");

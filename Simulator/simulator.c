@@ -14,6 +14,7 @@
  * - 0839I: Atmel AT90S2313 datasheet, revision 0839I (06/02).
  * - 0841E: Atmel AT90S4414/8515 datasheet, revision 0841E (04/99).
  * - 0841G: Atmel AT90S8515 datasheet, revision 0841G (09/01).
+ * - 0945I: Atmel ATmega103 datasheet, revision 0945I (02/07).
  * - 1004D: Atmel AT90S2323/2343 datasheet, revision 1004D (09/01).
  * - 1006F: Atmel ATtiny11/12 datasheet, revision 1006F (06/07).
  * - 1041E: Atmel AT90S4434/8535 datasheet, revision 1041E (04/99).
@@ -27,7 +28,9 @@
  * - 1457G: Atmel ATmega323 datasheet, revision 1457G (09/03).
  * - 1477K: Atmel ATtiny26 datasheet, revision 1477K (08/10).
  * - 2466T: Atmel ATmega16 datasheet, revision 2466T (07/10).
+ * - 2467X: Atmel ATmega128 datasheet, revision 2467X (06/11).
  * - 2486AA: Atmel ATmega8 datasheet, revision 2486AA (02/2013).
+ * - 2490R: Atmel ATmega64 datasheet, revision 2490R (02/2013).
  * - 2502K: Atmel ATmega8535 datasheet, revision 2502K (10/06).
  * - 2503Q: Atmel ATmega32 datasheet, revision 2503Q (02/11).
  * - 2512K: Atmel ATmega8515 datasheet, revision 2512K (01/10).
@@ -35,15 +38,41 @@
  * - 2535J: Atmel ATtiny13 datasheet, revision 2535J (08/10).
  * - 2543L: Atmel ATtiny2313 datasheet, revision 2543L (08/10).
  * - 2545T: Atmel ATmega48/88/168 datasheet, revision 2545T (05/2011).
+ * - 2549Q: Atmel ATmega640/1280/1281/2560/2561 datasheet, revision 2549Q (02/2014).
+ * - 2552K: Atmel ATmega329/3290/649/6490 datasheet, revision 2552K (04/11).
+ * - 2570N: Atmel ATmega325/3250/645/6450 datasheet, revision 2570N (05/11).
  * - 2586Q: Atmel ATtiny25/45/85 datasheet, revision 2586Q (08/2013).
  * - 2588F: Atmel ATtiny261/461/861 datasheet, revision 2588F (06/2013).
+ * - 4317K: Atmel AT90PWM2/3/2B/3B datasheet, revision 4317K (03/2013).
+ * - 7593J: Atmel ATmega32U6/AT90USB64/128 datasheet, revision 7593J (03/09).
+ * - 7593L: Atmel AT90USB64/128 datasheet, revision 7593L (09/12).
+ * - 7647O: Atmel ATmega16M1/32M1/64M1/32C1/64C1 datasheet, revision 7647O (01/15).
+ * - 7679H: Atmel AT90CAN32/64/128 datasheet, revision 7679H (08/08).
+ * - 7707F: Atmel AT90USB82/162 datasheet, revision 7707F (11/10).
+ * - 7710H: Atmel AT90PWM216/316 datasheet, revision 7710H (07/2013).
+ * - 7734Q: Atmel AT90PWM81/161 datasheet, revision 7734Q (02/12).
+ * - 7766J: Atmel ATmega16U4/32U4 datasheet, revision 7766J (04/2016).
+ * - 7799D: Atmel ATmega8U2/16U2/32U2 datasheet, revision 7799D (11/10).
  * - 8006H: Atmel ATtiny24/44/84 datasheet, revision 8006H (10/09).
  * - 8008H: Atmel ATtiny48/88 datasheet, revision 8008H (04/11).
+ * - 8018P: Atmel ATmega169P datasheet, revision 8018P (08/10).
+ * - 8019K: Atmel ATmega165P datasheet, revision 8019K (11/10).
+ * - 8021H: Atmel ATmega329P/3290P datasheet, revision 8021H (07/2015).
+ * - 8023F: Atmel ATmega325P/3250P datasheet, revision 8023F (07/09).
  * - 8025M: Atmel ATmega48P/88P/168P datasheet, revision 8025M (06/11).
+ * - 8048C: Atmel ATtiny43U datasheet, revision 8048C (02/12).
  * - 8197C: Atmel ATtiny261A/461A/861A datasheet, revision 8197C (05/11).
  * - 8246B: Atmel ATtiny2313A/4313 datasheet, revision 8246B (09/11).
+ * - 8265D: Atmel ATtiny87/167 datasheet, revision 8265D (01/2014).
  * - 8271G: Atmel ATmega48A/PA/88A/PA/168A/PA/328/P datasheet, revision 8271G (02/2013).
  * - 8272G: Atmel ATmega164A/PA/324A/PA/644A/PA/1284/P datasheet, revision 8272G (01/2015).
+ * - 8284F: Atmel ATmega169A/PA/329A/PA/3290A/PA/649A/P/6490A/P datasheet, revision 8284F (07/2014).
+ * - 8285F: Atmel ATmega165A/PA/325A/PA/3250A/PA/645A/P/6450A/P datasheet, revision 8285F (08/2014).
+ * - 8303H: Atmel ATtiny1634 datasheet, revision 8303H (02/2014).
+ * - 8371A: Atmel ATtiny828 datasheet, revision 8371A (08/12).
+ * - 8495H: Atmel ATtiny441/841 datasheet, revision 8495H (05/2014).
+ * - 42176F: Atmel ATmega48PB/88PB/168PB datasheet, revision 42176F (02/2016).
+ * - 42397C: Atmel ATmega328PB datasheet, revision 42397C (10/2015).
  * - DS40002071A: Microchip ATmega164P/324P/644P datasheet, revision A (10/2018).
  *
  */
@@ -110,7 +139,7 @@ typedef struct {
     uint8_t timedPulses;     // 1: the programmer gives the programming time of a chip erase and of the fuse bits. There is no busy signal.
     uint8_t fusesInLockByte; // 1: the fuse bits and the lock bits are read as one byte, with the lock bits in bit 7 and 6.
     Entry_t entry;
-    uint8_t flashKilobytes;
+    uint16_t flashKilobytes;
     uint8_t flashPageWords; // 1: no page buffer.
     uint8_t latchesBytes;   // 1: the page buffer latches the low byte and the high byte separately.
     uint16_t eepromSize;
@@ -120,6 +149,68 @@ typedef struct {
 // The comments give the datasheet. HighVoltageDevices.h of AVR_ISP_Programmer gives the pages.
 static const Device_t Devices[] = {
     {"ATmega8535", HVPP, {0x1E, 0x93, 0x08}, {0xFF, 0xFF, 0x00}, 0x03, 0, 0, ENTER_CLOCKS, 8, 32, 0, 512, 4},         // 2502K
+    {"ATmega165P", HVPP, {0x1E, 0x94, 0x07}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 8019K
+    {"ATmega165A", HVPP, {0x1E, 0x94, 0x10}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 8285F
+    {"ATmega645P", HVPP, {0x1E, 0x96, 0x0D}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 2048, 8},      // 8285F
+    {"ATmega6450P", HVPP, {0x1E, 0x96, 0x0E}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 2048, 8},     // 8285F
+    {"ATmega169P", HVPP, {0x1E, 0x94, 0x05}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 8018P
+    {"ATmega169A", HVPP, {0x1E, 0x94, 0x11}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 8284F
+    {"ATmega649P", HVPP, {0x1E, 0x96, 0x0B}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 2048, 8},      // 8284F
+    {"ATmega6490P", HVPP, {0x1E, 0x96, 0x0C}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 2048, 8},     // 8284F
+    {"ATmega325", HVPP, {0x1E, 0x95, 0x05}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},          // 2570N
+    {"ATmega3250", HVPP, {0x1E, 0x95, 0x06}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},         // 2570N
+    {"ATmega645", HVPP, {0x1E, 0x96, 0x05}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 64, 128, 0, 2048, 8},         // 2570N
+    {"ATmega6450", HVPP, {0x1E, 0x96, 0x06}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 64, 128, 0, 2048, 8},        // 2570N
+    {"ATmega325P", HVPP, {0x1E, 0x95, 0x0D}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},         // 8023F
+    {"ATmega3250P", HVPP, {0x1E, 0x95, 0x0E}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},        // 8023F
+    {"ATmega329", HVPP, {0x1E, 0x95, 0x03}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},          // 2552K
+    {"ATmega3290", HVPP, {0x1E, 0x95, 0x04}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},         // 2552K
+    {"ATmega649", HVPP, {0x1E, 0x96, 0x03}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 64, 128, 0, 2048, 8},         // 2552K
+    {"ATmega6490", HVPP, {0x1E, 0x96, 0x04}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 64, 128, 0, 2048, 8},        // 2552K
+    {"ATmega329P", HVPP, {0x1E, 0x95, 0x0B}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},         // 8021H
+    {"ATmega3290P", HVPP, {0x1E, 0x95, 0x0C}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},        // 8021H
+    {"ATmega64", HVPP, {0x1E, 0x96, 0x02}, {0xFF, 0xFF, 0x03}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 2048, 8},        // 2490R
+    {"ATmega128", HVPP, {0x1E, 0x97, 0x02}, {0xFF, 0xFF, 0x03}, 0x03, 0, 0, ENTER_CLOCKS, 128, 128, 0, 4096, 8},      // 2467X
+    {"ATmega640", HVPP, {0x1E, 0x96, 0x08}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 4096, 8},       // 2549Q
+    {"ATmega1280", HVPP, {0x1E, 0x97, 0x03}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_CLOCKS, 128, 128, 0, 4096, 8},     // 2549Q
+    {"ATmega1281", HVPP, {0x1E, 0x97, 0x04}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_CLOCKS, 128, 128, 0, 4096, 8},     // 2549Q
+    {"ATmega2560", HVPP, {0x1E, 0x98, 0x01}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_CLOCKS, 256, 128, 0, 4096, 8},     // 2549Q
+    {"ATmega2561", HVPP, {0x1E, 0x98, 0x02}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_CLOCKS, 256, 128, 0, 4096, 8},     // 2549Q
+    {"AT90CAN32", HVPP, {0x1E, 0x95, 0x81}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 32, 128, 0, 1024, 8},       // 7679H
+    {"AT90CAN64", HVPP, {0x1E, 0x96, 0x81}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 2048, 8},       // 7679H
+    {"AT90CAN128", HVPP, {0x1E, 0x97, 0x81}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 128, 128, 0, 4096, 8},     // 7679H
+    {"AT90PWM2", HVPP, {0x1E, 0x93, 0x81}, {0xFF, 0xFF, 0xF7}, 0x03, 0, 0, ENTER_FAST, 8, 32, 0, 512, 4},             // 4317K
+    {"AT90PWM2B", HVPP, {0x1E, 0x93, 0x83}, {0xFF, 0xFF, 0xF7}, 0x03, 0, 0, ENTER_FAST, 8, 32, 0, 512, 4},            // 4317K
+    {"AT90PWM216", HVPP, {0x1E, 0x94, 0x83}, {0xFF, 0xFF, 0xF7}, 0x03, 0, 0, ENTER_FAST, 16, 64, 0, 512, 4},          // 7710H
+    {"AT90PWM81", HVPP, {0x1E, 0x93, 0x88}, {0xFF, 0xFF, 0xFF}, 0x03, 0, 0, ENTER_FAST, 8, 32, 0, 512, 4},            // 7734Q
+    {"AT90PWM161", HVPP, {0x1E, 0x94, 0x8B}, {0xFF, 0xFF, 0xFF}, 0x03, 0, 0, ENTER_FAST, 16, 64, 0, 512, 4},          // 7734Q
+    {"ATmega16M1", HVPP, {0x1E, 0x94, 0x84}, {0xFF, 0xFF, 0x3F}, 0x03, 0, 0, ENTER_FAST, 16, 64, 0, 512, 4},          // 7647O
+    {"ATmega32M1", HVPP, {0x1E, 0x95, 0x84}, {0xFF, 0xFF, 0x3F}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},         // 7647O
+    {"ATmega64M1", HVPP, {0x1E, 0x96, 0x84}, {0xFF, 0xFF, 0x3F}, 0x03, 0, 0, ENTER_FAST, 64, 128, 0, 2048, 8},        // 7647O
+    {"ATmega32C1", HVPP, {0x1E, 0x95, 0x86}, {0xFF, 0xFF, 0x3F}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},         // 7647O
+    {"ATmega64C1", HVPP, {0x1E, 0x96, 0x86}, {0xFF, 0xFF, 0x3F}, 0x03, 0, 0, ENTER_FAST, 64, 128, 0, 2048, 8},        // 7647O
+    {"AT90USB1286", HVPP, {0x1E, 0x97, 0x82}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 128, 128, 0, 4096, 8},    // 7593L
+    {"AT90USB646", HVPP, {0x1E, 0x96, 0x82}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 64, 128, 0, 2048, 8},      // 7593L
+    {"ATmega32U6", HVPP, {0x1E, 0x95, 0x88}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 32, 64, 0, 1024, 4},       // 7593J
+    {"AT90USB162", HVPP, {0x1E, 0x94, 0x82}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 7707F
+    {"AT90USB82", HVPP, {0x1E, 0x93, 0x82}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 8, 64, 0, 512, 4},          // 7707F
+    {"ATmega8U2", HVPP, {0x1E, 0x93, 0x89}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 8, 64, 0, 512, 4},          // 7799D
+    {"ATmega16U2", HVPP, {0x1E, 0x94, 0x89}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 7799D
+    {"ATmega32U2", HVPP, {0x1E, 0x95, 0x8A}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 32, 64, 0, 1024, 4},       // 7799D
+    {"ATmega16U4", HVPP, {0x1E, 0x94, 0x88}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 7766J
+    {"ATmega32U4", HVPP, {0x1E, 0x95, 0x87}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_CLOCKS, 32, 64, 0, 1024, 4},       // 7766J
+    {"ATmega48PB", HVPP, {0x1E, 0x92, 0x10}, {0xFF, 0xFF, 0x01}, 0x03, 0, 0, ENTER_FAST, 4, 32, 0, 256, 4},           // 42176F
+    {"ATmega88PB", HVPP, {0x1E, 0x93, 0x16}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 8, 32, 0, 512, 4},           // 42176F
+    {"ATmega168PB", HVPP, {0x1E, 0x94, 0x15}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_FAST, 16, 64, 0, 512, 4},         // 42176F
+    {"ATmega328PB", HVPP, {0x1E, 0x95, 0x16}, {0xFF, 0xFF, 0x0F}, 0x03, 0, 0, ENTER_FAST, 32, 64, 0, 1024, 4},        // 42397C
+    {"ATtiny828", HVPP, {0x1E, 0x93, 0x14}, {0xF3, 0xFF, 0xF7}, 0x03, 0, 0, ENTER_FAST, 8, 32, 0, 256, 4},            // 8371A
+    {"ATtiny1634", HVPP_20_PINS, {0x1E, 0x94, 0x12}, {0xDF, 0xFF, 0x1F}, 0x03, 0, 0, ENTER_FAST, 16, 16, 0, 256, 4},  // 8303H
+    {"ATtiny43U", HVPP_20_PINS, {0x1E, 0x92, 0x0C}, {0xFF, 0xFF, 0x01}, 0x03, 0, 0, ENTER_CLOCKS, 4, 32, 0, 64, 4},   // 8048C
+    {"ATtiny87", HVPP_20_PINS, {0x1E, 0x93, 0x87}, {0xFF, 0xFF, 0x01}, 0x03, 0, 0, ENTER_CLOCKS, 8, 64, 0, 512, 4},   // 8265D
+    {"ATtiny167", HVPP_20_PINS, {0x1E, 0x94, 0x87}, {0xFF, 0xFF, 0x01}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4}, // 8265D
+    {"ATtiny441", HVSP_14_PINS, {0x1E, 0x92, 0x15}, {0xDF, 0xFF, 0xFF}, 0x03, 0, 0, ENTER_FAST, 4, 8, 1, 256, 4},     // 8495H
+    {"ATtiny841", HVSP_14_PINS, {0x1E, 0x93, 0x15}, {0xDF, 0xFF, 0xFF}, 0x03, 0, 0, ENTER_FAST, 8, 8, 1, 512, 4},     // 8495H
+    {"ATmega103", HVPP, {0x1E, 0x97, 0x01}, {0x2B, 0x00, 0x00}, 0x06, 2, 0, ENTER_ANY, 128, 128, 1, 4096, 1},         // 0945I
     {"ATmega163", HVPP, {0x1E, 0x94, 0x02}, {0xEF, 0x07, 0x00}, 0x03, 0, 0, ENTER_ANY, 16, 64, 1, 512, 1},            // 1142E
     {"ATmega323", HVPP, {0x1E, 0x95, 0x01}, {0xCF, 0xEF, 0x00}, 0x03, 0, 0, ENTER_ANY, 32, 64, 0, 1024, 1},           // 1457G
     {"ATmega164A", HVPP, {0x1E, 0x94, 0x0F}, {0xFF, 0xFF, 0x07}, 0x03, 0, 0, ENTER_CLOCKS, 16, 64, 0, 512, 4},        // 8272G
@@ -184,9 +275,9 @@ static uint8_t fuses[3] = {0x00, 0x00, 0x00};
 static uint8_t lockByte = 0xFF;
 static int programmingMode;
 static uint8_t command;
-static uint16_t address;
+static uint32_t address;
 static uint8_t data[2]; // The low and the high byte.
-static uint8_t flash[0x20000];
+static uint8_t flash[0x40000];
 static uint8_t eeprom[0x1000];
 static uint8_t pageBuffer[0x100]; // The write of a page erases it.
 static int eepromLatch;           // The byte in the EEPROM page buffer, or -1.
@@ -274,11 +365,14 @@ static uint8_t ReadByte(int bs1, int bs2) {
 /**
  * Loads a command, an address or data (2545T, page 291, Table 28-13 "XA1 and XA0 coding").
  */
-static void Load(int action, int bs1, uint8_t value) {
+static void Load(int action, int bs1, int bs2, uint8_t value) {
     if (action == 2) {
         command = value;
     } else if (action == 0) {
-        address = bs1 ? value << 8 | (address & 0x00FF) : (address & 0xFF00) | value;
+        // 2549Q, page 329, Table 30-10 "BS2 and BS1 Encoding".
+        int shift = bs2 ? 16 : bs1 ? 8
+                                   : 0;
+        address = (address & ~(0xFFu << shift)) | (uint32_t)value << shift;
     } else if (action == 1) {
         data[bs1] = value;
     }
@@ -357,7 +451,8 @@ static void WriteEnd(void) {
         return;
     }
     if (command == 0x80) {
-        if (IsPulseWrong(5000, 15000)) {
+        // The ATmega103: 0945I, page 107, Table 40 "Minimum WR Pulse Width for Chip Erase".
+        if (device->timedPulses == 2 ? IsPulseWrong(22000, 1e9) : IsPulseWrong(5000, 15000)) {
             return;
         }
         LOG("Target: chip erase");
@@ -402,7 +497,7 @@ static void SerialInstruction(void) {
         case 0x2C:
         case 0x3C:
         case 0x4C:
-            Load(instruction >> 5, instruction >> 4 & 1, value);
+            Load(instruction >> 5, instruction >> 4 & 1, 0, value);
             break;
         case 0x6D:
         case 0x7D:
@@ -477,7 +572,7 @@ static void ParallelLoad(const Signals_t *now, int xa1) {
     int action = (xa1 == 1) << 1 | (now->xa0Sii == 1);
     LOG("Target: load %s %s %02X", actions[action], now->bs1Sdo == 1 ? "high" : "low", now->data);
 
-    Load(action, now->bs1Sdo == 1, now->data);
+    Load(action, now->bs1Sdo == 1, device->wiring == HVPP && now->bs2 == 1, now->data);
 }
 
 /**

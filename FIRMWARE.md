@@ -34,7 +34,7 @@ The firmware reads the fuse bits and tells why a device does not answer on ISP:
 
 - RSTDISBL or DWEN is programmed, or SPIEN is not programmed. The command `repair` changes only these bits, so the program and the other fuse bits stay.
 - CKSEL, RCEN or the lack of an internal oscillator makes an external clock necessary. `repair` does not change this, because the device can work in its own circuit. A rescue selects the default clock.
-- The clock is slow. The SCK period is more than 4 clock cycles (8271G, page 299, 28.8 "Serial Downloading"), and CKDIV8 can divide the clock by 8. The limit is then 4 kHz for 128 kHz, and 1 kHz for 32.768 kHz.
+- The clock is slow. The SCK period is more than 4 clock cycles (8271G, page 299, 28.8 "Serial Downloading"), and CKDIV8 can divide the clock by 8. The limit is then 4 kHz for 128 kHz, and 1 kHz for 32 kHz. The diagnosis gives 1 kHz, because the library does not tell these clocks apart.
 
 The library contains the positions of these bits and the clock sources of each device. `test/avrdude.py` in the library compares them with avrdude.
 
@@ -68,6 +68,8 @@ The ways to enter programming mode, in this order:
 1. 12 V follows 40 us after VCC.
 2. 12 V follows after 100 us and 6 clock pulses.
 3. 12 V comes at the same time as VCC. This is for a device with a disabled RESET pin, or with a clock source that does not accept the pulses.
+
+The detection can find a device in another way than its own. The library then enters programming mode again, in the way of the device. When the device does not answer to that, the library uses the way that works.
 
 The signature gives the device, and the device gives the protocol and the default fuse bits. When the signature is broken, the user names the device with a command.
 
@@ -116,7 +118,7 @@ The library stores these differences as data.
   - 8271G, page 292, 28.7.1 "Enter Programming Mode"
 - ATtiny12, AT90S2323, and AT90S2343 when RCEN is not programmed: at least 4 clock pulses before the 12 V (1006F, page 51, and 1004D, page 39, "High-voltage Serial Programming Algorithm").
 - ATmega8, and also ATmega16, ATmega32, ATmega162, ATmega324, ATmega8515, ATmega8535 and ATtiny261: at least 6 clock pulses before the 12 V. When RSTDISBL is programmed, VCC and 12 V come at the same time (2486AA, page 221, "Enter Programming Mode").
-- ATtiny26: 5 V on RESET before the 12 V (1477K, page 112, "Enter Programming Mode"). The board cannot do this, so the firmware skips it. The closed firmware skips it too, and rescues a real ATtiny26 (hardware test: [checklists](README.md#checklists)).
+- ATtiny26: at least 60 us after VCC, 5 V on RESET before the 12 V (1477K, page 112, "Enter Programming Mode"). The board cannot make the 5 V, so the firmware skips it. The closed firmware skips it too, and rescues a real ATtiny26 (hardware test: [checklists](README.md#checklists)). With 12 V 20 us after VCC, the device answers, but most attempts give wrong flash reads. With 60 us or more, all reads are correct (hardware test with one device, 24 and 228 attempts).
 
 ## HVSP clock
 
@@ -126,6 +128,7 @@ The library stores these differences as data.
 ## Programming time
 
 - The AT90S devices have no busy signal for a chip erase and for fuse bits. ~WR stays low for 5 - 15 ms for a chip erase, and for 1.0 - 1.8 ms for fuse bits (0841G, page 85, Table 30 "Parallel Programming Characteristics").
+- ATmega103: no busy signal for a chip erase. ~WR stays low for 30 ms (0945I, page 107, Table 40 "Minimum WR Pulse Width for Chip Erase").
 - The other devices have a busy signal. The longest time is 30 ms, for a chip erase of the ATmega163 (1142E, page 153, Table 59 "Parallel Programming Characteristics").
 
 ## Flash and EEPROM
@@ -134,6 +137,7 @@ The library stores these differences as data.
 - The other devices have a page buffer for the flash. Most devices latch the low byte and the high byte together (2545T, page 293, 28.7.4 "Programming the flash", step E).
 - ATmega161, ATmega163 and ATtiny24 latch the low byte and the high byte separately (1142E, page 147, "Programming the Flash", steps D and F; 8006H, page 171, Table 19-16 "High-voltage Serial Programming Instruction Set").
 - ATmega161, ATmega163 and ATmega323 have a page buffer for the flash, but not for the EEPROM (1142E, page 149, "Programming the EEPROM").
+- ATmega2560 and ATmega2561: the flash address has a third byte, which BS2 selects (2549Q, page 332, 30.7.4 "Programming the Flash", step H).
 - On the 20-pin devices, PAGEL is the same pin as BS1. The end of a high level on this pin latches the data. For this reason, the firmware loads the high address after the data (2543L, page 165, "Programming the Flash").
 
 ## Fuse bits and lock bits
@@ -164,12 +168,13 @@ Do these tests in this order, and stop when one fails. The steps go from no risk
 
 # Limitations
 
-- The firmware supports only the devices in the [checklists](README.md#checklists). The closed firmware supports 145 devices.
+- The firmware supports 116 devices. The command `device` lists them. The devices that are not in the [checklists](README.md#checklists) are tested only in the simulator. The closed firmware supports 145 devices.
 
 # Sources
 
 - 0838H: Atmel AT90S1200 datasheet, revision 0838H (03/02).
 - 0841G: Atmel AT90S8515 datasheet, revision 0841G (09/01).
+- 0945I: Atmel ATmega103 datasheet, revision 0945I (02/07).
 - 1004D: Atmel AT90S2323/2343 datasheet, revision 1004D (09/01).
 - 1006F: Atmel ATtiny11/12 datasheet, revision 1006F (06/07).
 - 1042H: Atmel AT90S4433 datasheet, revision 1042H (04/03).
@@ -181,6 +186,7 @@ Do these tests in this order, and stop when one fails. The steps go from no risk
 - 2535J: Atmel ATtiny13 datasheet, revision 2535J (08/10).
 - 2543L: Atmel ATtiny2313 datasheet, revision 2543L (08/10).
 - 2545T: Atmel ATmega48/88/168 datasheet, revision 2545T (05/2011).
+- 2549Q: Atmel ATmega640/1280/1281/2560/2561 datasheet, revision 2549Q (02/2014).
 - 2586Q: Atmel ATtiny25/45/85 datasheet, revision 2586Q (08/2013).
 - 8006H: Atmel ATtiny24/44/84 datasheet, revision 8006H (10/09).
 - 8008H: Atmel ATtiny48/88 datasheet, revision 8008H (04/11).
