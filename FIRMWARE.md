@@ -4,7 +4,7 @@ This document describes the design of the open source firmware for Yaafr. [Firmw
 
 The Atmega Fusebit Doctor firmware works on this board too, but its source is not available. This document calls it the closed firmware.
 
-The [checklists](README.md#checklists) show which devices are tested on hardware with the new firmware. The [simulator](Simulator/README.md) compares it with the datasheets and with the closed firmware.
+The [device tables](DEVICES.md) show which devices are tested on hardware with the new firmware. The [simulator](Simulator/README.md) compares it with the datasheets and with the closed firmware.
 
 The target is the device in the socket. HVPP is high voltage parallel programming, and HVSP is high voltage serial programming.
 
@@ -118,7 +118,7 @@ The library stores these differences as data.
   - 8271G, page 292, 28.7.1 "Enter Programming Mode"
 - ATtiny12, AT90S2323, and AT90S2343 when RCEN is not programmed: at least 4 clock pulses before the 12 V (1006F, page 51, and 1004D, page 39, "High-voltage Serial Programming Algorithm").
 - ATmega8, and also ATmega16, ATmega32, ATmega162, ATmega324, ATmega8515, ATmega8535 and ATtiny261: at least 6 clock pulses before the 12 V. When RSTDISBL is programmed, VCC and 12 V come at the same time (2486AA, page 221, "Enter Programming Mode").
-- ATtiny26: at least 60 us after VCC, 5 V on RESET before the 12 V (1477K, page 112, "Enter Programming Mode"). The board cannot make the 5 V, so the firmware skips it. The closed firmware skips it too, and rescues a real ATtiny26 (hardware test: [checklists](README.md#checklists)). With 12 V 20 us after VCC, the device answers, but most attempts give wrong flash reads. With 60 us or more, all reads are correct (hardware test with one device, 24 and 228 attempts).
+- ATtiny26: at least 60 us after VCC, 5 V on RESET before the 12 V (1477K, page 112, "Enter Programming Mode"). The board cannot make the 5 V, so the firmware skips it. The closed firmware skips it too, and rescues a real ATtiny26 (hardware test: [device tables](DEVICES.md)). With 12 V 20 us after VCC, the device answers, but most attempts give wrong flash reads. With 60 us or more, all reads are correct (hardware test with one device, 24 and 228 attempts).
 
 ## HVSP clock
 
@@ -164,11 +164,11 @@ Do these tests in this order, and stop when one fails. The steps go from no risk
 3. **Fuse bits**: run `fuses default` for the same devices.
 4. **Lock bits**: run `lock FC` and `rescue` for the same devices. Use `lock F9` for the AT90S devices, the ATtiny12 and the ATtiny15.
 5. **Flash and EEPROM**: run `erase`, `write flash 0 A5 5A` and `write eeprom 0 A5` for the same devices.
-6. **All devices**: run `rescue` for each device in the [checklists](README.md#checklists).
+6. **All devices**: run `rescue` for each device in the [tables of the sockets](DEVICES.md#devices-for-the-sockets).
 
 # Limitations
 
-- The firmware supports 117 devices. The command `device` lists them. The devices that are not in the [checklists](README.md#checklists) are tested only in the simulator. The closed firmware supports 145 devices.
+- The firmware supports 117 devices. [DEVICES.md](DEVICES.md) shows which devices are tested on hardware, and which only in the simulator. The closed firmware supports 145 devices.
 
 # Sources
 

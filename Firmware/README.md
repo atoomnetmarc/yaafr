@@ -2,7 +2,7 @@
 
 This firmware rescues AVR devices with wrong fuse bits or lock bits. It runs on the ATmega328P of the Yaafr board.
 
-It works in the [simulator](../Simulator/README.md) for all 117 devices that the command `device` lists. The [checklists](../README.md#checklists) show which devices are tested on hardware.
+It works in the [simulator](../Simulator/README.md) for all 117 devices that the command `device` lists. The [device tables](../DEVICES.md) show which devices are tested on hardware.
 
 ![Terminal with the commands detect, repair and read flash](../img/firmware-repair.png)
 

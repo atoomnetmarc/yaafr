@@ -1,3 +1,3 @@
 # Agent Guidelines
 
-Follow the rules in [README.md](README.md).
+Follow the rules in [DEVELOPMENT.md](DEVELOPMENT.md#rules).
