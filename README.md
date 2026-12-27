@@ -40,6 +40,7 @@ You can switch AGND and AVCC on and off, because many datasheets say in one plac
 | 8-pin DIP style A                             | :ballot_box_with_check:   |
 | AVR Atmega fusebit doctor firmware 2.11       | :ballot_box_with_check:   |
 | RescueAVR firmware                            | :ballot_box_with_check:   |
+| [Yaafr firmware](Firmware/README.md)          | :ballot_box_with_check:   |
 | Serial connection                             | :ballot_box_with_check:   |
 | Fusebit doctor compatible expansion header    | :ballot_box_with_check:   |
 | HVPP expansion header                         | :black_square_button:     |
@@ -55,11 +56,18 @@ You can switch AGND and AVCC on and off, because many datasheets say in one plac
 | ATmega8535    | 0x1E 0x93 0x08    | :ballot_box_with_check:   |
 | ATmega163     | 0x1E 0x94 0x02    | :ballot_box_with_check:   |
 | ATmega323     | 0x1E 0x95 0x01    | :ballot_box_with_check:   |
+| ATmega164A    | 0x1E 0x94 0x0F    | :ballot_box_with_check:   |
+| ATmega164PA   | 0x1E 0x94 0x0A    | :black_square_button:     |
 | ATmega16A     | 0x1E 0x94 0x03    | :ballot_box_with_check:   |
 | ATmega32A     | 0x1E 0x95 0x02    | :ballot_box_with_check:   |
-| ATmega324A    | 0x1E 0x95 0x15    | :ballot_box_with_check:   |
+| ATmega324A    | 0x1E 0x95 0x15    | :black_square_button:     |
+| ATmega324P    | 0x1E 0x95 0x08    | :black_square_button:     |
+| ATmega324PA   | 0x1E 0x95 0x11    | :ballot_box_with_check:   |
+| ATmega644A    | 0x1E 0x96 0x09    | :black_square_button:     |
 | ATmega644PA   | 0x1E 0x96 0x0A    | :ballot_box_with_check:   |
+| ATmega1284    | 0x1E 0x97 0x06    | :black_square_button:     |
 | ATmega1284P   | 0x1E 0x97 0x05    | :ballot_box_with_check:   |
+| AT90S4434     | 0x1E 0x92 0x02    | :black_square_button:     |
 
 ## 40-pin DIP style B (AT90S8515)
 
@@ -77,17 +85,23 @@ You can switch AGND and AVCC on and off, because many datasheets say in one plac
 
 ![](img/at90s2333-hvpp.png)![](img/at90s2333-pinout.png)
 
-| Model     | Signature         | Working                   |
-| --        | --                | --                        |
-| AT90S2333 | 0x1E 0x91 0x05    | :ballot_box_with_check:   |
-| AT90S4433 | 0x1E 0x92 0x03    | :ballot_box_with_check:   |
-| ATmega8   | 0x1E 0x93 0x07    | :ballot_box_with_check:   |
-| ATmega48  | 0x1E 0x92 0x05    | :ballot_box_with_check:   |
-| ATmega88  | 0x1E 0x93 0x0A    | :ballot_box_with_check:   |
-| ATmega168 | 0x1E 0x94 0x06    | :ballot_box_with_check:   |
-| ATmega328 | 0x1E 0x95 0x14    | :ballot_box_with_check:   |
-| ATtiny48  | 0x1E 0x92 0x09    | :ballot_box_with_check:   |
-| ATtiny88  | 0x1E 0x93 0x11    | :ballot_box_with_check:   |
+| Model      | Signature         | Working                   |
+| --         | --                | --                        |
+| AT90S2333  | 0x1E 0x91 0x05    | :ballot_box_with_check:   |
+| AT90S4433  | 0x1E 0x92 0x03    | :ballot_box_with_check:   |
+| ATmega8    | 0x1E 0x93 0x07    | :ballot_box_with_check:   |
+| ATmega48   | 0x1E 0x92 0x05    | :ballot_box_with_check:   |
+| ATmega48P  | 0x1E 0x92 0x0A    | :ballot_box_with_check:   |
+| ATmega48PA | 0x1E 0x92 0x0A    | :ballot_box_with_check:   |
+| ATmega88   | 0x1E 0x93 0x0A    | :black_square_button:     |
+| ATmega88P  | 0x1E 0x93 0x0F    | :black_square_button:     |
+| ATmega88PA | 0x1E 0x93 0x0F    | :ballot_box_with_check:   |
+| ATmega168  | 0x1E 0x94 0x06    | :ballot_box_with_check:   |
+| ATmega168P | 0x1E 0x94 0x0B    | :black_square_button:     |
+| ATmega328  | 0x1E 0x95 0x14    | :black_square_button:     |
+| ATmega328P | 0x1E 0x95 0x0F    | :ballot_box_with_check:   |
+| ATtiny48   | 0x1E 0x92 0x09    | :ballot_box_with_check:   |
+| ATtiny88   | 0x1E 0x93 0x11    | :ballot_box_with_check:   |
 
 Adapter for TQFP32: https://github.com/atoomnetmarc/Fusebit-Doctor-TQFP32-adapter
 
@@ -121,7 +135,10 @@ Adapter for TQFP32: https://github.com/atoomnetmarc/Fusebit-Doctor-TQFP32-adapte
 
 | Model     | Signature         | Working                   |
 | --        | --                | --                        |
-| ATtiny24  | 0x1E 0x91 0x0B    | :ballot_box_with_check:   |
+| ATtiny24  | 0x1E 0x91 0x0B    | :black_square_button:     |
+| ATtiny24A | 0x1E 0x91 0x0B    | :ballot_box_with_check:   |
+| ATtiny44  | 0x1E 0x92 0x07    | :black_square_button:     |
+| ATtiny84  | 0x1E 0x93 0x0C    | :black_square_button:     |
 
 ## 8-pin DIP style A (AT90S2323)
 
@@ -131,12 +148,32 @@ Adapter for TQFP32: https://github.com/atoomnetmarc/Fusebit-Doctor-TQFP32-adapte
 | --        | --                | --                        |
 | AT90S2323 | 0x1E 0x91 0x02    | :ballot_box_with_check:   |
 | AT90S2343 | 0x1E 0x91 0x03    | :ballot_box_with_check:   |
+| ATtiny22  | 0x1E 0x91 0x06    | :black_square_button:     |
 | ATtiny12  | 0x1E 0x90 0x05    | :ballot_box_with_check:   |
 | ATtiny15  | 0x1E 0x90 0x06    | :ballot_box_with_check:   |
 | ATtiny13  | 0x1E 0x90 0x07    | :ballot_box_with_check:   |
+| ATtiny13A | 0x1E 0x90 0x07    | :ballot_box_with_check:   |
 | ATtiny25  | 0x1E 0x91 0x08    | :ballot_box_with_check:   |
 | ATtiny45  | 0x1E 0x92 0x06    | :ballot_box_with_check:   |
 | ATtiny85  | 0x1E 0x93 0x0B    | :ballot_box_with_check:   |
+
+# Development
+
+[FIRMWARE.md](FIRMWARE.md) describes the design of the open source firmware, and [Firmware/](Firmware/README.md) contains it. The [simulator](Simulator/README.md) runs firmware for this board on a PC.
+
+## Rules
+
+- Base every hardware fact in documentation and code on a primary source: a datasheet, a reference manual, or a hardware test.
+- Cite the source next to the fact: document number with revision, page, and section title.
+- Use only Atmel-branded documents, not Microchip-branded revisions.
+- List each cited document under "Sources" in the file that cites it.
+- Mark a fact without a source as unverified. Do not design on undocumented behavior.
+- Use the PCB file in [`Kicad/`](Kicad/) as the source for the connections of the board.
+- Treat the behavior of closed firmware as a hint, not as a source. When it differs from the datasheet, do a hardware test first.
+- Run `clang-format -i` on new or modified source files after editing.
+- Run `clang-tidy` on new or modified source files, and fix the warnings.
+- Run `prettier --write` on new or modified markdown files after editing, except on this README.
+- Run [`Simulator/run.sh`](Simulator/run.sh) after a change in the firmware or the simulator.
 
 # Errata
 
