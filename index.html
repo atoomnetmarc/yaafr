@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaafr demo</title>
+  <meta name="description" content="Rescue AVR chips with wrong fuse bits on a virtual workbench, with the real firmware of Yaafr on an emulated ATmega328P.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./three/three.module.js", "three/addons/": "./three/addons/" } }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+  <header>
+    <h1>Yaafr</h1>
+    <p>Yet Another AVR Fusebit Rescuer</p>
+    <p id="status" role="status">Loading...</p>
+  </header>
+  <div id="controls">
+    <p id="hint" role="status" hidden></p>
+    <nav id="views">
+      <button data-view="yaafr">Yaafr</button>
+      <button data-view="patients">Patients</button>
+      <button data-view="laptop">Laptop</button>
+      <button data-view="scope">Scope</button>
+      <button data-view="boards">Demo boards</button>
+      <button data-view="desk">Desk</button>
+      <button id="help" title="Ask the rubber duck">What now?</button>
+      <button id="sound" aria-pressed="false">Sound</button>
+      <button id="finale-button" hidden>Celebrate</button>
+    </nav>
+  </div>
+  <dialog id="finale" aria-labelledby="finale-title">
+    <h2 id="finale-title">Quack! Everyone is saved!</h2>
+    <p>How do you want to celebrate? Choose one or more.</p>
+    <label><input type="checkbox" name="ending" value="party" checked><b>Party</b><span>Lights, confetti and a dancing duck</span></label>
+    <label><input type="checkbox" name="ending" value="diploma"><b>Diploma</b><span>With your time, your damage and your title</span></label>
+    <label><input type="checkbox" name="ending" value="parade"><b>Parade</b><span>The patients walk home</span></label>
+    <label><input type="checkbox" name="ending" value="yaafr"><b>One more patient...</b><span>Who rescues the rescuer?</span></label>
+    <div class="actions">
+      <button id="finale-start" class="main">Celebrate</button>
+      <button id="finale-close">Not now</button>
+    </div>
+  </dialog>
+  <dialog id="diploma" aria-label="Diploma">
+    <canvas id="diploma-picture" width="1600" height="1130"></canvas>
+    <form method="dialog" class="actions">
+      <input id="diploma-name" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="off">
+      <button id="diploma-save" type="button">Save picture</button>
+      <button class="main">Close</button>
+    </form>
+  </dialog>
+  <footer>
+    The <a href="https://github.com/atoomnetmarc/yaafr">real firmware</a> runs on an emulated ATmega328P
+    (<a href="https://github.com/buserror/simavr">simavr</a>). The patients are a simulation, and no chip gets hurt.
+    <button id="restart">Start again</button>
+  </footer>
+</body>
+</html>
