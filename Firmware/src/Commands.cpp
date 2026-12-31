@@ -314,19 +314,20 @@ static void Run(int argc, char **argv) {
     AvrIspProgrammerHvExit();
 }
 
-static cli::SerialCli commandLine([](const char *data, size_t length) { fwrite(data, 1, length, stdout); }, "Yaafr");
+static const char helpTitle[] PROGMEM = "Yaafr";
+static cli::SerialCli commandLine([](const char *data, size_t length) { fwrite(data, 1, length, stdout); }, helpTitle);
 
 void InitializeCommands(void) {
-    commandLine.registerCommand({"rescue", Run<CommandRescue>, "Unlock and write default fuse bits"});
-    commandLine.registerCommand({"repair", Run<CommandRepair>, "Only switch ISP on again"});
-    commandLine.registerCommand({"detect", Run<CommandDetect>, "Show the device and its bits"});
-    commandLine.registerCommand({"fuses", Run<CommandFuses>, "Show or write: default | low high ext"});
-    commandLine.registerCommand({"lock", Run<CommandLock>, "Write the lock bits"});
-    commandLine.registerCommand({"erase", Run<CommandErase>, "Chip erase"});
-    commandLine.registerCommand({"read", Run<CommandRead>, "Show 16 bytes: flash|eeprom address"});
-    commandLine.registerCommand({"write", Run<CommandWrite>, "flash|eeprom address byte..."});
-    commandLine.registerCommand({"hex", Run<CommandHex>, "Write Intel HEX: flash|eeprom"});
-    commandLine.registerCommand({"device", Run<CommandDevice>, "List, or choose: auto | name"});
+    commandLine.registerCommand({CLI_TEXT("rescue"), Run<CommandRescue>, CLI_TEXT("Unlock and write default fuse bits")});
+    commandLine.registerCommand({CLI_TEXT("repair"), Run<CommandRepair>, CLI_TEXT("Only switch ISP on again")});
+    commandLine.registerCommand({CLI_TEXT("detect"), Run<CommandDetect>, CLI_TEXT("Show the device and its bits")});
+    commandLine.registerCommand({CLI_TEXT("fuses"), Run<CommandFuses>, CLI_TEXT("Show or write: default | low high ext")});
+    commandLine.registerCommand({CLI_TEXT("lock"), Run<CommandLock>, CLI_TEXT("Write the lock bits")});
+    commandLine.registerCommand({CLI_TEXT("erase"), Run<CommandErase>, CLI_TEXT("Chip erase")});
+    commandLine.registerCommand({CLI_TEXT("read"), Run<CommandRead>, CLI_TEXT("Show 16 bytes: flash|eeprom address")});
+    commandLine.registerCommand({CLI_TEXT("write"), Run<CommandWrite>, CLI_TEXT("flash|eeprom address byte...")});
+    commandLine.registerCommand({CLI_TEXT("hex"), Run<CommandHex>, CLI_TEXT("Write Intel HEX: flash|eeprom")});
+    commandLine.registerCommand({CLI_TEXT("device"), Run<CommandDevice>, CLI_TEXT("List, or choose: auto | name")});
 }
 
 void FeedCommandLine(char c) {
