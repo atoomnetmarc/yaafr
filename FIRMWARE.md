@@ -16,7 +16,17 @@ The target is the device in the socket. HVPP is high voltage parallel programmin
 | Command line | [SerialCLI](https://github.com/atoomnetmarc/SerialCLI)                   | The input of commands on the serial port                                                     |
 | Firmware     | [`Firmware/`](Firmware/README.md), a PlatformIO project                  | The pins of this board, the rescue, the switches, the LEDs, the commands and the serial port |
 
-The library knows how to talk to a device. The firmware knows this board and decides what to do.
+The library knows how to talk to a device. The firmware knows this board and decides what to do. Its source files are:
+
+| File in `Firmware/src` | Contents                                           |
+| ---------------------- | -------------------------------------------------- |
+| `main.cpp`             | The start, and the choice between text and avrdude |
+| `Serial.cpp`           | The serial port                                    |
+| `Panel.cpp`            | The LEDs and SW2                                   |
+| `Target.cpp`           | The device in the socket, and its flash and EEPROM |
+| `Rescue.cpp`           | The rescue, the repair and the diagnosis           |
+| `Commands.cpp`         | The commands of the terminal                       |
+| `Stk500.cpp`           | The protocol of avrdude                            |
 
 # Rescue
 
@@ -146,6 +156,20 @@ The library stores these differences as data.
 - AT90S2333 and AT90S4433: separate bytes (1042H, page 91, "Reading the Fuse and Lock Bits").
 - The other devices have separate bytes, and 1, 2 or 3 fuse bytes.
 
+# avrdude
+
+The firmware answers the protocol of the Atmel STK500, version 2 (2591C). avrdude has two programmers for it: `stk500pp` for HVPP and `stk500hvsp` for HVSP.
+
+- **Recognition**: a message starts with 0x1B, a sequence number, the size of the body and 0x0E (2591C, page 2, Table 3-1 "Common message format fields"). An arrow key also starts with 0x1B, but the rest is different. The firmware ignores it.
+- **Flow control**: messages are binary data, so XON and XOFF are off. The host waits for each answer (2591C, page 2, 3 "Message Format"), and one message fits in the receive buffer.
+- **Commands**: an HVSP command has the number of the HVPP command plus 0x10 (2591C, `command.h`). The firmware accepts both for each device, because it detects the device itself.
+- **Control stack and times**: the host sends the pins and the times of the device. The firmware ignores them, because the library knows them.
+- **Flash and EEPROM**: a byte 0xFF in a page keeps its value in the device. avrdude fills a page with 0xFF.
+- **SW2**: in the PRESERVE position, the firmware refuses a chip erase, and also refuses to write the flash and the EEPROM. Writing without an erase can change a 1 to a 0, and damages the program. The commands of the terminal do not have this second limit.
+- **Lock bits**: when lock bits 1 and 2 are both programmed, reading the flash and the EEPROM is not possible (2545T, page 285, Table 28-2 "Lock bit protection modes"). An ATtiny13 then gives the address as data (hardware test). The firmware refuses to read, so that a wrong backup does not look correct.
+- **Silence**: after 2 seconds without a message, the firmware switches the target off. The next command switches it on again, but only when the same device is in the socket.
+- **Calibration byte**: it is the high byte of address 0 in the signature address space (2545T, page 288, 28.4 "Calibration byte"). The firmware can only read it. The datasheet has no command to write it.
+
 # Contradictions in the datasheets
 
 - **ATtiny4313 and ATtiny2313A**: Table 20-5 gives 0010 as the default of CKSEL3..0 (8246B, page 180), but "Default Clock Source" says that the device is shipped with 0100 (8246B, page 27). The firmware writes 0100. The closed firmware does this too.
@@ -164,7 +188,8 @@ Do these tests in this order, and stop when one fails. The steps go from no risk
 3. **Fuse bits**: run `fuses default` for the same devices.
 4. **Lock bits**: run `lock FC` and `rescue` for the same devices. Use `lock F9` for the AT90S devices, the ATtiny12 and the ATtiny15.
 5. **Flash and EEPROM**: run `erase`, `write flash 0 A5 5A` and `write eeprom 0 A5` for the same devices.
-6. **All devices**: run `rescue` for each device in the [tables of the sockets](DEVICES.md#devices-for-the-sockets).
+6. **avrdude**: read the signature, the calibration byte and the flash, and write the flash and the EEPROM of one HVPP and one HVSP device.
+7. **All devices**: run `rescue` for each device in the [tables of the sockets](DEVICES.md#devices-for-the-sockets).
 
 # Limitations
 
@@ -188,6 +213,7 @@ Do these tests in this order, and stop when one fails. The steps go from no risk
 - 2545T: Atmel ATmega48/88/168 datasheet, revision 2545T (05/2011).
 - 2549Q: Atmel ATmega640/1280/1281/2560/2561 datasheet, revision 2549Q (02/2014).
 - 2586Q: Atmel ATtiny25/45/85 datasheet, revision 2586Q (08/2013).
+- 2591C: Atmel application note AVR068 "STK500 Communication Protocol", revision 2591C (06/06), with the file `command.h` from AVR068.zip.
 - 8006H: Atmel ATtiny24/44/84 datasheet, revision 8006H (10/09).
 - 8008H: Atmel ATtiny48/88 datasheet, revision 8008H (04/11).
 - 8197C: Atmel ATtiny261A/461A/861A datasheet, revision 8197C (05/11).

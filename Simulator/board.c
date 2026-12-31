@@ -266,6 +266,13 @@ static int IsLocked(void) {
     return (chip->lockByte & chip->device->lockMask) != chip->device->lockMask;
 }
 
+/**
+ * Reading is not possible when both lock bits are programmed (2545T, page 285, Table 28-2 "Lock bit protection modes").
+ */
+static int IsReadLocked(void) {
+    return (chip->lockByte & chip->device->lockMask) == 0;
+}
+
 static int IsBusy(void) {
     return avr->cycle < busyUntil;
 }
@@ -274,7 +281,7 @@ static int IsBusy(void) {
  * The byte that the target puts on the data bus (2545T, page 297, 28.7.12 "Reading the fuse and lock bits" and 28.7.13 "Reading the signature bytes").
  */
 static uint8_t ReadByte(int bs1, int bs2) {
-    if ((command == 0x02 || command == 0x03) && IsLocked()) {
+    if ((command == 0x02 || command == 0x03) && IsReadLocked()) {
         return 0xFF;
     }
     if (command == 0x02) {
@@ -285,6 +292,9 @@ static uint8_t ReadByte(int bs1, int bs2) {
     }
     if (command == 0x08 && !bs1 && (uint8_t)address < sizeof(chip->device->signature)) {
         return chip->isSignatureBroken ? 0xFF : chip->device->signature[(uint8_t)address];
+    }
+    if (command == 0x08 && bs1) {
+        return 0xC0 + (uint8_t)address; // Calibration bytes (2545T, page 298, 28.7.14 "Reading the calibration byte"). The values are arbitrary.
     }
     if (command == 0x04 && chip->device->fusesInLockByte) {
         // 0841G, page 84, "Reading the Fuse and Lock Bits".

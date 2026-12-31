@@ -9,12 +9,19 @@
  *
  */
 
+#define _GNU_SOURCE
+
 #include "board.h"
 
+#include <fcntl.h>
 #include <simavr/avr_ioport.h>
 #include <simavr/avr_uart.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/wait.h>
+#include <termios.h>
+#include <time.h>
+#include <unistd.h>
 
 #define FLASH_SIZE  32768
 #define RUN_SECONDS 4
@@ -32,6 +39,10 @@
 static avr_t *avr;
 static const char *input; // The rest of the serial input. NULL: no terminal.
 
+static int port = -1; // The serial port for a shell command, or -1.
+static pid_t shell;
+static int isShellFinished;
+
 static double lastOutput; // The time of the last serial output.
 static double lastInput;
 static int isPasting;
@@ -41,6 +52,14 @@ static double ledChange[2]; // The time of the last change of the red and the gr
 static void SerialOutput(struct avr_irq_t *irq, uint32_t value, void *parameter) {
     (void)irq;
     (void)parameter;
+    if (port >= 0) {
+        uint8_t c = value;
+        if (write(port, &c, 1) != 1) {
+            perror("Serial port");
+            exit(1);
+        }
+        return;
+    }
     if (input != NULL && (value == XON || value == XOFF)) {
         pasteLimit = value == XOFF ? PASTE_OVERSHOOT : -1;
         return;
@@ -75,6 +94,59 @@ static void SerialInput(void) {
 }
 
 /**
+ * Runs a shell command that uses the serial port $PORT.
+ */
+static void StartShell(const char *command) {
+    port = posix_openpt(O_RDWR | O_NOCTTY | O_NONBLOCK);
+    if (port < 0 || grantpt(port) != 0 || unlockpt(port) != 0) {
+        perror("Serial port");
+        exit(1);
+    }
+    // The port stays open here, because the simulator cannot use it when all programs close it.
+    int device = open(ptsname(port), O_RDWR | O_NOCTTY);
+    struct termios settings;
+    if (device < 0 || tcgetattr(device, &settings) != 0) {
+        perror("Serial port");
+        exit(1);
+    }
+    cfmakeraw(&settings);
+    tcsetattr(device, TCSANOW, &settings);
+    setenv("PORT", ptsname(port), 1);
+
+    shell = fork();
+    if (shell == 0) {
+        dup2(STDOUT_FILENO, STDERR_FILENO);
+        execl("/bin/sh", "sh", "-c", command, (char *)NULL);
+        _exit(127);
+    }
+}
+
+/**
+ * Sends the next character of the shell command to the firmware, at almost 38400 baud. The simulation does not run faster than a real board, because the shell command has timeouts.
+ */
+static void ShellInput(void) {
+    static struct timespec start;
+    struct timespec now;
+    uint8_t c;
+    if (Microseconds() - lastInput < PASTE_CHARACTER_US) {
+        return;
+    }
+    lastInput = Microseconds();
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    if (start.tv_sec == 0) {
+        start = now;
+    }
+    double ahead = lastInput - ((now.tv_sec - start.tv_sec) * 1e6 + (now.tv_nsec - start.tv_nsec) / 1e3);
+    if (ahead > 5000) {
+        usleep(ahead);
+    }
+    isShellFinished = waitpid(shell, NULL, WNOHANG) != 0;
+    if (read(port, &c, 1) == 1) {
+        avr_raise_irq(avr_io_getirq(avr, AVR_IOCTL_UART_GETIRQ('0'), UART_IRQ_INPUT), c);
+    }
+}
+
+/**
  * Remembers the changes of the red LED on XA0 and the green LED on XA1.
  */
 static void UpdateLeds(const Signals_t *before, const Signals_t *now) {
@@ -94,9 +166,12 @@ static const char *LedState(int level, double change) {
 }
 
 /**
- * Without a terminal, the simulation takes a fixed time. With a terminal, it stops after the last line.
+ * Without a terminal, the simulation takes a fixed time. With a terminal, it stops after the last line, or after the shell command.
  */
 static int IsFinished(void) {
+    if (port >= 0) {
+        return isShellFinished;
+    }
     if (input == NULL) {
         return Microseconds() > RUN_SECONDS * 1e6;
     }
@@ -151,6 +226,9 @@ int main(int argc, char *argv[]) {
         } else if (strncmp(argv[i], "input=", 6) == 0) {
             input = argv[i] + 6;
             controls.hasTerminal = 1;
+        } else if (strncmp(argv[i], "shell=", 6) == 0) {
+            StartShell(argv[i] + 6);
+            controls.hasTerminal = 1;
         } else if (strcmp(argv[i], "preserve") == 0) {
             controls.isEraseAllowed = 0;
         } else if (strcmp(argv[i], "start") == 0) {
@@ -194,7 +272,11 @@ int main(int argc, char *argv[]) {
         }
         UpdateBoard();
         UpdateLeds(&before, GetSignals());
-        SerialInput();
+        if (port >= 0) {
+            ShellInput();
+        } else {
+            SerialInput();
+        }
         before = *GetSignals();
     }
 

@@ -74,3 +74,27 @@ After `device name`, the firmware does not check which device is in the socket. 
 4. The command ends after the last line of the file, and shows the result. Ctrl-C stops it.
 
 Use `hex eeprom` for an EEPROM file.
+
+# Use avrdude
+
+The firmware recognizes [avrdude](https://github.com/avrdudes/avrdude) on the same serial port. Close the terminal first. The programmer depends on the device:
+
+| Device                                                                                    | Programmer      |
+| ----------------------------------------------------------------------------------------- | --------------- |
+| AT90S2323, AT90S2343, ATtiny12/13/15/22, ATtiny24/44/84, ATtiny25/45/85 and ATtiny441/841 | `-c stk500hvsp` |
+| The other devices                                                                         | `-c stk500pp`   |
+
+Always give the speed with `-b 38400`. For example, make a backup of the flash, write a program, or read the calibration byte:
+
+```
+avrdude -c stk500pp -b 38400 -P /dev/ttyUSB0 -p m328p -U flash:r:backup.hex:i
+avrdude -c stk500pp -b 38400 -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
+avrdude -c stk500hvsp -b 38400 -P /dev/ttyUSB0 -p t85 -U calibration:r:-:h
+```
+
+- SW2 in the PRESERVE position protects the flash and the EEPROM: avrdude cannot erase or write them, and reports `command failed`. It can still read them, and write the fuse bits and the lock bits. In a terminal, SW2 only prevents an erase.
+- avrdude cannot read the flash and the EEPROM of a device with both lock bits programmed. It reports `command failed`.
+- avrdude 8.3 and older cannot write the flash of a device with pages of 256 bytes, for example the ATmega1284P and the ATmega2560. Use a newer version, or `hex flash` in a terminal.
+- avrdude 8.3 does not know the ATmega323 and the ATmega32U6.
+- After `device name`, the firmware also ignores the signature for avrdude. avrdude itself then needs `-F`.
+- The firmware switches the device off when avrdude is ready, or silent for 2 seconds. The next command switches it on again.

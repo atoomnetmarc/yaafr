@@ -310,6 +310,63 @@ check "Write: FAILED. The file has a wrong record, or does not fit." own ATmega4
 check "Write: FAILED. Is the memory erased?" own ATmega48 "input=write flash 0 0|hex flash|$(record 0 0 1)$END_OF_FILE|"
 check "Stopped. The memory is not complete." own ATmega48 "input=hex flash|$(record 0 0 1)|"$'\x03|'
 
+# avrdude and the STK500 protocol. avrdude reads back and compares what it writes.
+echo "$FLASH_FILE" | tr '~' '\n' > "$results/flash.hex"
+printf '\1\2\3\4' > "$results/eeprom.bin"
+echo "$(record 0 0 0x33 0x44)$(record 4 0 0 1)$(record 0 0xFC00 0x11 0x22)$END_OF_FILE" | tr '~' '\n' > "$results/large.hex"
+
+# avrdude 8.3 and older cannot write a flash page of 256 bytes with the STK500 protocol. AVRDUDE selects another avrdude.
+AVRDUDE="${AVRDUDE:-avrdude}"
+version="$("$AVRDUDE" -v 2>&1 | sed -nE 's/^Avrdude version ([^ ]+).*/\1/p')"
+can_write_large_pages=0
+[ "$(printf '8.3\n%s\n' "$version" | sort -V | tail -n 1)" = 8.3 ] || can_write_large_pages=1
+
+# Usage: avrdude_own "expected text in the output" device programmer "avrdude arguments" [option]...
+avrdude_own() {
+    local expected="$1" device="$2" command="$AVRDUDE -c $3 -p $2 -b 38400 -P \$PORT"
+    local arguments="$4"
+    shift 4
+    check "$expected" own "$device" "$@" "shell=$command $arguments && echo avrdude is ready"
+}
+
+# avrdude does not know the ATmega323 and the ATmega32U6.
+while read -r device wiring page_words; do
+    case "$device" in ATmega323 | ATmega32U6) continue ;; esac
+    programmer=stk500pp
+    [[ "$wiring" != HVSP* ]] || programmer=stk500hvsp
+    flash="-U flash:w:$results/flash.hex:i"
+    [ "$page_words" -lt 128 ] || [ $can_write_large_pages = 1 ] || flash=""
+    avrdude_own "avrdude is ready" "$device" $programmer "-e $flash -U eeprom:w:$results/eeprom.bin:r" locked
+done < <(sed -nE 's/^    \{"(\w+)", (HV\w+).*ENTER_\w+, [0-9]+, ([0-9]+),.*/\1 \2 \3/p' board.c)
+
+avrdude_own "fuses E2 D7 FF, lock bits FC" ATmega48 stk500pp "-U lfuse:w:0xE2:m -U hfuse:w:0xD7:m -U efuse:w:0xFF:m -U lock:w:0xFC:m"
+avrdude_own "fuses E2 D7 FF, lock bits FC" ATtiny85 stk500hvsp "-U lfuse:w:0xE2:m -U hfuse:w:0xD7:m -U efuse:w:0xFF:m -U lock:w:0xFC:m"
+avrdude_own "0xc0" ATmega48 stk500pp "-U calibration:r:-:h"
+avrdude_own "0xc0" ATtiny13 stk500hvsp "-U calibration:r:-:h"
+if [ $can_write_large_pages = 1 ]; then
+    avrdude_own "avrdude is ready" ATmega2560 stk500pp "-U flash:w:$results/large.hex:i"
+    avrdude_own "avrdude is ready" ATmega1284P stk500pp "-U flash:w:$results/large.hex:i"
+else
+    echo "[SKIPPED] avrdude $version cannot write flash pages of 256 bytes"
+fi
+# SW2 also protects the program against avrdude.
+avrdude_own "command failed" ATmega48 stk500pp "-U flash:w:$results/flash.hex:i" preserve
+avrdude_own "unable to write flash" ATmega48 stk500pp "-D -U flash:w:$results/flash.hex:i" preserve
+avrdude_own "unable to write eeprom" ATtiny85 stk500hvsp "-U eeprom:w:$results/eeprom.bin:r" preserve
+avrdude_own "fuses E2 00 FE, lock bits FE" ATmega48 stk500pp "-U lfuse:w:0xE2:m -U lock:w:0xFE:m" preserve
+avrdude_own "lock bits FC" ATmega48 stk500pp "-e -U lfuse:w:0xE2:m" locked preserve
+avrdude_own "initialization failed" ATmega48 stk500pp "" broken-signature
+# A device with both lock bits programmed does not give its memories. With one lock bit, reading is possible.
+avrdude_own "read command failed" ATmega48 stk500pp "-U flash:r:-:h" locked
+avrdude_own "read command failed" ATtiny85 stk500hvsp "-U eeprom:r:-:h" locked
+avrdude_own "avrdude is ready" ATmega48 stk500pp "-U flash:w:$results/flash.hex:i -U lock:w:0xFE:m -U flash:v:$results/flash.hex:i"
+# The target goes off after a silence, and on again for the next command.
+check "0000  ff ff ff ff" own ATmega48 "shell=(sleep 4; echo read eeprom 0 4; echo quit) | $AVRDUDE -c stk500pp -p m48 -b 38400 -P \$PORT -t"
+# A message with a wrong checksum, an unknown command, and a command line after avrdude and an arrow key.
+check "1b 01 00 02 0e b0 b0 16" own ATmega48 "shell=sleep 1; timeout 1 cat \$PORT > /dev/null; printf '\\033\\001\\000\\001\\016\\001\\000' > \$PORT; timeout 1 head -c 8 \$PORT | od -An -tx1"
+check "1b 01 00 02 0e 55 c9 8a" own ATmega48 "shell=sleep 1; timeout 1 cat \$PORT > /dev/null; printf '\\033\\001\\000\\001\\016\\125\\100' > \$PORT; timeout 1 head -c 8 \$PORT | od -An -tx1"
+check "Device: ATmega48" own ATmega48 "shell=$AVRDUDE -c stk500pp -p m48 -b 38400 -P \$PORT; printf '\\033[A' > \$PORT; sleep 1; printf 'detect\\r' > \$PORT; timeout 3 cat \$PORT; true"
+
 wait
 cat $(printf "$results/%s.result " $(seq "$count"))
 ! grep -qh "^\[ERROR\]" "$results"/*.result

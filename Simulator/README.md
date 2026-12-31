@@ -6,11 +6,13 @@ It checks the [firmware of this repository](../Firmware/README.md), and shows ho
 
 # Usage
 
-Install GCC, avr-binutils, curl, simavr, libelf and PlatformIO. Then run all checks in this directory:
+Install GCC, avr-binutils, avrdude, curl, simavr, libelf and PlatformIO. Then run all checks in this directory:
 
 ```
 ./run.sh
 ```
+
+`AVRDUDE=path ./run.sh` uses another avrdude. avrdude 8.3 and older cannot write flash pages of 256 bytes, so the script skips these checks.
 
 The script builds the firmware of this repository. It also downloads the Atmega Fusebit Doctor firmware 2.11 from the [archive](https://github.com/SukkoPera/avr-fusebit-doctor/). Its license does not allow commercial use, so the file is not in this repository.
 
@@ -20,19 +22,21 @@ Run one device to see the serial output of the firmware and the log of the targe
 ./run.sh own ATtiny85
 ./run.sh closed ATmega48 locked preserve
 ./run.sh own ATmega48 "input=detect|fuses 62 DF FF|"
+./run.sh own ATmega48 'shell=avrdude -c stk500pp -p m48 -b 38400 -P $PORT -v'
 ```
 
-| Option             | Meaning                                                                                           |
-| ------------------ | ------------------------------------------------------------------------------------------------- |
-| `locked`           | The device is locked                                                                              |
-| `preserve`         | Switch SW2 does not allow a chip erase                                                            |
-| `hvpp`, `hvsp`     | The position of SW5. Without this option, SW5 is in the position that the closed firmware needs   |
-| `reset-disabled`   | The device enters programming mode only when VCC and 12 V come at the same time                   |
-| `broken-signature` | The device answers FF FF FF as its signature                                                      |
-| `broken-fuses`     | The fuse bits do not change                                                                       |
-| `input=text`       | Connect a terminal, and type this text. The character \| is the Enter key. See below              |
-| `start`            | The firmware starts after a push on START. Without this option, it starts when the power comes on |
-| `strict`           | Refuse a sequence or a programming time that the datasheet does not allow. `own` always uses this |
+| Option             | Meaning                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `locked`           | The device is locked                                                                                          |
+| `preserve`         | Switch SW2 does not allow a chip erase                                                                        |
+| `hvpp`, `hvsp`     | The position of SW5. Without this option, SW5 is in the position that the closed firmware needs               |
+| `reset-disabled`   | The device enters programming mode only when VCC and 12 V come at the same time                               |
+| `broken-signature` | The device answers FF FF FF as its signature                                                                  |
+| `broken-fuses`     | The fuse bits do not change                                                                                   |
+| `input=text`       | Connect a terminal, and type this text. The character \| is the Enter key. See below                          |
+| `shell=command`    | Connect the serial port to a shell command, which finds it in `$PORT`. The simulation stops after the command |
+| `start`            | The firmware starts after a push on START. Without this option, it starts when the power comes on             |
+| `strict`           | Refuse a sequence or a programming time that the datasheet does not allow. `own` always uses this             |
 
 A line of the input that starts with `:` is a paste, until the next `|`. A paste comes at almost the full speed of the serial port, and only XOFF stops it. In a paste, `~` ends a line.
 

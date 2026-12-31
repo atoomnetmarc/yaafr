@@ -18,6 +18,7 @@ Yaafr is Yet Another AVR Fusebit Rescuer. It uses high voltage programming, whic
 - **It keeps your program.** `repair` changes only the fuse bits that switch ISP off. A device that is not locked keeps its flash.
 - **It tells you what is wrong.** Connect a serial terminal, and read why your programmer does not work.
 - **More than a rescuer.** Read and write the flash, the EEPROM, the fuse bits and the lock bits.
+- **Works with avrdude.** Yaafr is also a high voltage programmer for [avrdude](Firmware/README.md#use-avrdude).
 - **Open source.** The PCB, the firmware, and even a simulator that tests the firmware without hardware.
 
 ![Terminal with the commands detect, repair and read flash](img/firmware-repair.png)
@@ -49,6 +50,22 @@ You need a Yaafr board with an ATmega328P, an ISP programmer and a regulated 12 
 | Red flashes   | The rescue failed                                                                             |
 
 To see more, connect a serial terminal at 38400 baud and type `help`. [Firmware/README.md](Firmware/README.md) explains all commands.
+
+**Program a device with avrdude:**
+
+1. Connect a serial adapter to Yaafr, and close the terminal.
+2. Put SW2 in the ERASE position. This allows avrdude to erase and write the device.
+3. Run avrdude with the programmer and the name of your device:
+
+```
+# HVPP: most devices, for example the ATmega328P
+avrdude -c stk500pp -b 38400 -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
+
+# HVSP: small devices, for example the ATtiny85
+avrdude -c stk500hvsp -b 38400 -P /dev/ttyUSB0 -p t85 -U flash:w:firmware.hex:i
+```
+
+[Use avrdude](Firmware/README.md#use-avrdude) shows which programmer each device needs.
 
 # Read more
 
