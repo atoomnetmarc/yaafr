@@ -21,7 +21,7 @@ echo "$SHA256  build/closed.bin" | sha256sum --check --quiet
 PLATFORMIO_BUILD_DIR="$PWD/build/pio" pio run --silent --project-dir ../Firmware
 avr-objcopy -O binary build/pio/yaafr/firmware.elf build/own.bin
 
-gcc -O2 -Wall -Wextra -Werror -o build/simulator simulator.c -lsimavr -lelf
+gcc -O2 -Wall -Wextra -Werror -o build/simulator simulator.c board.c -lsimavr -lelf
 
 # Usage: simulate log-file own|closed device [option]...
 simulate() {
@@ -229,7 +229,7 @@ rescue_own ATtiny841 "62 DF FF"
 rescue_own ATmega103 "DF"
 
 # The devices in the list of the firmware.
-for device in $(sed -nE 's/^    \{"(\w+)", HV.*/\1/p' simulator.c); do
+for device in $(sed -nE 's/^    \{"(\w+)", HV.*/\1/p' board.c); do
     memories "$device"
 done
 

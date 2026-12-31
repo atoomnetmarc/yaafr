@@ -2,6 +2,8 @@
 
 **Wrong fuse bits? Locked chip? Yaafr brings your AVR back to life.**
 
+Try Yaafr in your browser: <https://atoomnetmarc.github.io/yaafr/>. The demo runs the firmware of this repository on a simulated board, with chips that need a rescue. See [how it works](demo/README.md).
+
 You set one wrong fuse bit, and your AVR does not answer to your programmer anymore. Do not throw it away. Put it in Yaafr, push START, and wait for the green light.
 
 ![The Yaafr board with its seven sockets](Kicad/Yet%20Another%20AVR%20Fusebit%20Rescuer.jpg)

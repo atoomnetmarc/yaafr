@@ -1,6 +1,6 @@
 # Simulator
 
-This simulator runs firmware for the Yaafr board on a PC, without hardware. [simavr](https://github.com/buserror/simavr) runs the ATmega328P, and `simulator.c` simulates the board and the target. The target is the device in the socket.
+This simulator runs firmware for the Yaafr board on a PC, without hardware. [simavr](https://github.com/buserror/simavr) runs the ATmega328P, and `board.c` simulates the board and the target. The target is the device in the socket.
 
 It checks the [firmware of this repository](../Firmware/README.md), and shows how the closed firmware of the Atmega Fusebit Doctor behaves.
 
@@ -36,11 +36,11 @@ Run one device to see the serial output of the firmware and the log of the targe
 
 A line of the input that starts with `:` is a paste, until the next `|`. A paste comes at almost the full speed of the serial port, and only XOFF stops it. In a paste, `~` ends a line.
 
-The device `none` is an empty socket. `simulator.c` contains the list of devices.
+The device `none` is an empty socket. `board.c` contains the list of devices.
 
 # Limitations
 
-- The simulated devices follow the datasheets. `simulator.c` cites them. A real device can behave differently.
+- The simulated devices follow the datasheets. `board.c` cites them. A real device can behave differently.
 - All fuse bits of a device are 0 at the start. The flash and the EEPROM are erased.
 - The simulator does not know voltages, currents and rise times. It does not show that two outputs drive the same line.
 - With `strict`, the simulator checks the time and the clock pulses between VCC and 12 V, the time before the first command, and the programming time. It does not check the timing of single pulses. The log shows the time of each event.
