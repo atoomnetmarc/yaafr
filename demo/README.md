@@ -10,7 +10,7 @@ The firmware is real. The board and the chips are the model of the [simulator](.
 | Yaafr | Push START, move SW2 and SW5, and pull the power plug or the serial plug |
 | Power supply | Turn the knobs of the outputs for Yaafr, the matrix board and the game board. A wrong voltage breaks things |
 | TQFP-32 adapter | Put the ATmega48 in it, and put the adapter in socket X3 |
-| Laptop | Type commands in the serial terminal, or click on the cheat sheet |
+| Laptop | Type commands in the serial terminal, also with the keys of the laptop, or click on the cheat sheet. Push the power button |
 | Oscilloscope | See the 5 V, the 12 V, RDY/SCI and XA1/SDI of the last rescue. Its probes are on header J2 |
 | Demo boards | Connect the power plug, and run the program of a rescued ATtiny85 or AT90S1200. The keys `A` and `L` are the buttons of the game |
 | Rubber duck | Ask what to do next |
@@ -48,6 +48,19 @@ The duck wears a crown after all four endings. The name on the diploma stays in 
 # Saved game
 
 The browser keeps the game in its local storage. After a reload, the visitor continues with the same chips, memories, voltages and camera. The firmware starts again, as after a power cut. "Start again" removes the game, but not the last finished score and the endings that the visitor saw, so "Celebrate" stays available. The name on the diploma is not saved.
+
+# Laptop
+
+The laptop is a QuBit-V Q5, a RISC-V quantum computer that does not exist. Its power button does not change the firmware. A click on the start screen skips it.
+
+Choose another appearance in the console of the browser: `laptop.style = "clam"`. `laptop.styles` gives the names: `cyberdeck` (default), `thinkpad`, `future`, `clam` and `t14`. The browser keeps the choice.
+
+| File in `www/scene/` | Purpose |
+| -------------------- | ------- |
+| `laptop.js` | Screen, power and typing |
+| `laptop-styles.js` | The appearances |
+| `laptop-boot.js` | The pictures of the start and the stop |
+| `keyboard.js` | The layouts and the moving keys |
 
 # Power supply
 
