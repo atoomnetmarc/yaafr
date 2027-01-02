@@ -81,6 +81,8 @@ export class Workbench {
     this.shadowSeconds = SHADOW_SECONDS;
 
     this.sound = new Sound();
+    this.laptop.sound = this.sound;
+    this.laptop.onChange = () => { this.shadowSeconds = SHADOW_SECONDS; };
     this.smoke = new Smoke();
     this.room = new Room();
     this.scope = new Oscilloscope();
@@ -136,6 +138,7 @@ export class Workbench {
     const canvas = this.renderer.domElement;
     // Before OrbitControls, so that a grabbed object stops the camera
     canvas.addEventListener("pointerdown", (event) => this.onDown(event));
+    canvas.addEventListener("mousedown", (event) => { if (this.grabbed?.isLaptopControl) event.preventDefault(); }); // The terminal keeps the focus
     canvas.addEventListener("pointermove", (event) => this.onMove(event));
     canvas.addEventListener("pointerup", (event) => this.onUp(event));
     canvas.addEventListener("pointercancel", (event) => this.onUp(event));
@@ -176,9 +179,10 @@ export class Workbench {
       middle.y -= height * 0.07; // Room for the buttons
       return { target: middle.clone().addScaledVector(normal, 0.1), camera: middle.addScaledVector(normal, distance) };
     }
-    const target = new THREE.Vector3(...VIEWS[name].target);
-    const offset = new THREE.Vector3(...VIEWS[name].camera).sub(target);
-    offset.multiplyScalar(Math.max(1, (VIEWS[name].aspect ?? DESIGN_ASPECT) / this.camera.aspect));
+    const { target, camera } = name === "keyboard" ? this.laptop.keyboardView
+      : { target: new THREE.Vector3(...VIEWS[name].target), camera: new THREE.Vector3(...VIEWS[name].camera) };
+    const offset = camera.sub(target);
+    offset.multiplyScalar(Math.max(1, (VIEWS[name]?.aspect ?? DESIGN_ASPECT) / this.camera.aspect));
     return { target, camera: target.clone().add(offset) };
   }
 
@@ -278,7 +282,9 @@ export class Workbench {
     let object = hit?.object;
     while (object && !object.userData.tool) object = object.parent;
     const tool = object?.userData.tool;
-    return tool?.isLaptop && hit.object !== this.laptop.screen ? undefined : tool;
+    if (!tool?.isLaptop || hit.object === this.laptop.screen) return tool;
+    if (!this.laptop.controlOf(hit.object)) return undefined;
+    return { isLaptopControl: true, down: () => this.laptop.press(hit.object), up: () => this.laptop.release() };
   }
 
   onDown(event) {
@@ -526,6 +532,7 @@ export class Workbench {
     this.controls.update();
     this.updateHighlight(seconds);
     this.updateControls();
+    this.laptop.update(seconds);
     this.rescuer.update(seconds);
     this.supply.update(seconds);
     this.brokenYaafr.update(seconds, this.supply.outputs.yaafr.volts);

@@ -636,6 +636,8 @@ async function start() {
     if (data.chips) data.chips.forEach(showChip);
     if (data.ready) {
       workbench.start();
+      window.laptop = workbench.laptop;
+      console.info(`Another laptop? Type: laptop.style = "clam". The styles are: ${workbench.laptop.styles.join(", ")}`);
       score.start = performance.now();
       if (game) {
         try {
